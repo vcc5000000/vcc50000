@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VCC50000 | Asset Management, Trading & Florida Real Estate</title>
-  <meta name="description" content="VCC50000 provides asset management solutions, market intelligence, portfolio advisory, trading frameworks, and Florida real estate guidance." />
+  <meta name="description" content="VCC50000 provides asset management solutions, market intelligence, portfolio advisory, trading frameworks, and Florida real estate guidance, with a disciplined, data-backed decision method." />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./tools.css" />
 </head>
 <body>
   <header class="topbar">
@@ -18,42 +19,49 @@
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#real-estate">Florida Real Estate</a>
-        <a href="#assistant">AI Assistant</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="nav-menu" id="navMenu">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#method" data-i18n="nav.method">Method</a>
+          <a href="#real-estate" data-i18n="nav.re">Florida</a>
+          <a href="#analyzer" data-i18n="nav.analyzer">Analyzer</a>
+          <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="#onboarding">Explore</a>
-        <button class="btn btn-red" type="button" data-principal-advisor>Asesor Principal.ai</button>
-        <a class="btn btn-dark" data-gpt-link href="https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai" target="_blank" rel="noopener">Open AI Assistant</a>
-        <a class="btn btn-primary" href="#contact">Book Consultation</a>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button class="btn btn-red" type="button" data-principal-advisor>Asesor Principal.ai</button>
+          <a class="btn btn-primary" href="#contact" data-i18n="cta.book">Book Consultation</a>
+        </div>
       </div>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <main id="home">
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="reveal">
-          <div class="eyebrow"><span class="pulse"></span> Multi-Asset Strategy · Markets · Florida Real Estate</div>
-          <h1>Asset management vision for investors building long-term value.</h1>
-          <p>
+          <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">Multi-Asset Strategy · Markets · Florida Real Estate</span></div>
+          <h1 data-i18n="hero.title">Asset management vision for investors building long-term value.</h1>
+          <p data-i18n="hero.lead">
             VCC50000 helps investors structure smarter decisions across portfolios, market intelligence,
             trading frameworks, and Florida real estate opportunities.
           </p>
+          <p class="hero-question" data-i18n="hero.question">One question guides every decision: is the route that creates the most value also the one that best fits your goals?</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#onboarding">Start Investor Profile</a>
+            <a class="btn btn-primary" href="#onboarding" data-i18n="hero.cta1">Start Investor Profile</a>
+            <a class="btn btn-dark" href="#analyzer" data-i18n="hero.cta2">Analyze a Property</a>
             <button class="btn btn-red" type="button" data-principal-advisor>Asesor Principal.ai</button>
-            <a class="btn btn-dark" data-gpt-link href="https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai" target="_blank" rel="noopener">Open VCC50000 AI</a>
-            <a class="btn btn-outline" href="#real-estate">Explore Real Estate</a>
+            <a class="btn btn-outline" data-gpt-link href="https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai" target="_blank" rel="noopener" data-i18n="hero.cta3">Open VCC50000 AI</a>
           </div>
-          <div class="hero-note">
+          <div class="hero-note" data-i18n="hero.note">
             Strategic guidance for investors, traders, entrepreneurs, and buyers looking to diversify capital with a disciplined process.
           </div>
         </div>
@@ -62,286 +70,364 @@
           <div class="mini-header">
             <div>
               <div class="mini-title">VCC50000 Dashboard</div>
-              <small class="mini-subtitle">Portfolio intelligence preview</small>
+              <small class="mini-subtitle" data-i18n="dash.sub">Live example · Florida rental property</small>
             </div>
-            <div class="status"><span class="pulse"></span> Live Strategy</div>
+            <div class="status"><span class="pulse"></span> <span data-i18n="dash.status">Live model</span></div>
           </div>
 
-          <div class="metrics">
-            <div class="metric">
-              <span>Focus</span>
-              <strong>Multi-Asset</strong>
+          <div class="dash-grade" id="dashGrade">
+            <div class="grade-badge" data-g="-">–</div>
+            <div>
+              <strong id="dashName">—</strong>
+              <span id="dashRoute">—</span>
             </div>
-            <div class="metric">
-              <span>Approach</span>
-              <strong>Risk-First</strong>
-            </div>
-            <div class="metric">
-              <span>Markets</span>
-              <strong>Stocks / ETFs</strong>
-            </div>
-            <div class="metric">
-              <span>Real Estate</span>
-              <strong>Florida</strong>
-            </div>
+          </div>
+
+          <div class="metrics" id="dashMetrics">
+            <div class="metric"><span data-i18n="k.cap">Cap rate</span><strong>—</strong></div>
+            <div class="metric"><span data-i18n="k.coc">Cash-on-cash</span><strong>—</strong></div>
+            <div class="metric"><span data-i18n="k.dscr">DSCR</span><strong>—</strong></div>
+            <div class="metric"><span data-i18n="k.irr">10-yr IRR</span><strong>—</strong></div>
           </div>
 
           <div class="chart">
-            <div class="chart-caption">Strategic allocation model</div>
-            <svg viewBox="0 0 520 210" role="img" aria-label="Stylized investment chart">
-              <defs>
-                <linearGradient id="goldFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stop-color="#c8a24a" stop-opacity="0.34" />
-                  <stop offset="100%" stop-color="#c8a24a" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0,165 C45,145 60,170 104,137 C150,103 181,132 220,100 C272,58 302,92 340,73 C389,47 417,70 456,40 C485,18 505,30 520,22 L520,210 L0,210 Z" fill="url(#goldFill)" />
-              <path d="M0,165 C45,145 60,170 104,137 C150,103 181,132 220,100 C272,58 302,92 340,73 C389,47 417,70 456,40 C485,18 505,30 520,22" fill="none" stroke="#c8a24a" stroke-width="5" stroke-linecap="round" />
-              <path d="M0,178 C60,165 88,156 140,150 C210,142 255,126 300,112 C370,91 432,70 520,54" fill="none" stroke="#111827" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round" opacity="0.6" />
-            </svg>
+            <div class="chart-caption" data-i18n="dash.chart">Value of each route · NPV at hurdle rate</div>
+            <div id="dashBars" class="dash-bars"></div>
           </div>
+          <p class="prov-line"><span class="tag tag-example" data-i18n="prov.example">Example</span> <span data-i18n="dash.prov">Illustrative inputs. Run your own numbers in the analyzer.</span></p>
         </aside>
       </div>
     </section>
 
+    <!-- ONBOARDING -->
     <section id="onboarding">
       <div class="container">
         <div class="onboarding reveal">
           <div class="step-dots" aria-hidden="true">
-            <span class="dot active"></span>
-            <span class="dot active"></span>
-            <span class="dot"></span>
+            <span class="dot" data-dot="client"></span>
+            <span class="dot" data-dot="interest"></span>
+            <span class="dot" data-dot="experience"></span>
           </div>
 
           <div class="selector-group">
-            <h3>What type of client are you?</h3>
-            <p class="hint">Choose the profile that best describes your current objective.</p>
+            <h3 data-i18n="ob.q1">What type of client are you?</h3>
+            <p class="hint" data-i18n="ob.h1">Choose the profile that best describes your current objective.</p>
             <div class="card-grid selectable-group" data-group="client">
-              <button class="select-card" data-value="Individual Investor"><span class="icon">👤</span> Individual Investor</button>
-              <button class="select-card" data-value="Active Trader"><span class="icon">⚡</span> Active Trader</button>
-              <button class="select-card" data-value="Real Estate Buyer"><span class="icon">🏠</span> Real Estate Buyer</button>
-              <button class="select-card" data-value="Family Office / Company"><span class="icon">🏛️</span> Family Office / Company</button>
+              <button class="select-card" data-value="Individual Investor"><span class="icon">👤</span> <span data-i18n="ob.c1">Individual Investor</span></button>
+              <button class="select-card" data-value="Active Trader"><span class="icon">⚡</span> <span data-i18n="ob.c2">Active Trader</span></button>
+              <button class="select-card" data-value="Real Estate Buyer"><span class="icon">🏠</span> <span data-i18n="ob.c3">Real Estate Buyer</span></button>
+              <button class="select-card" data-value="Family Office / Company"><span class="icon">🏛️</span> <span data-i18n="ob.c4">Family Office / Company</span></button>
             </div>
           </div>
 
           <div class="selector-group">
-            <h3>What are you most interested in?</h3>
-            <p class="hint">You may select multiple areas.</p>
+            <h3 data-i18n="ob.q2">What are you most interested in?</h3>
+            <p class="hint" data-i18n="ob.h2">You may select multiple areas.</p>
             <div class="card-grid selectable-group multiple" data-group="interest">
-              <button class="select-card" data-value="Asset Management"><span class="icon">📊</span> Asset Management</button>
-              <button class="select-card" data-value="Portfolio Advisory"><span class="icon">🧭</span> Portfolio Advisory</button>
-              <button class="select-card" data-value="Stocks & ETFs"><span class="icon">📈</span> Stocks & ETFs</button>
-              <button class="select-card" data-value="Trading Strategies"><span class="icon">🎯</span> Trading Strategies</button>
-              <button class="select-card" data-value="Market Research"><span class="icon">🔎</span> Market Research</button>
-              <button class="select-card" data-value="Florida Real Estate"><span class="icon">🌴</span> Florida Real Estate</button>
-              <button class="select-card" data-value="Alternative Assets"><span class="icon">💎</span> Alternative Assets</button>
-              <button class="select-card" data-value="Risk Management"><span class="icon">🛡️</span> Risk Management</button>
+              <button class="select-card" data-value="Asset Management"><span class="icon">📊</span> <span data-i18n="sv.am">Asset Management</span></button>
+              <button class="select-card" data-value="Portfolio Advisory"><span class="icon">🧭</span> <span data-i18n="sv.pa">Portfolio Advisory</span></button>
+              <button class="select-card" data-value="Stocks & ETFs"><span class="icon">📈</span> <span data-i18n="sv.se">Stocks &amp; ETFs</span></button>
+              <button class="select-card" data-value="Trading Strategies"><span class="icon">🎯</span> <span data-i18n="ob.i4">Trading Strategies</span></button>
+              <button class="select-card" data-value="Market Research"><span class="icon">🔎</span> <span data-i18n="ob.i5">Market Research</span></button>
+              <button class="select-card" data-value="Florida Real Estate"><span class="icon">🌴</span> <span data-i18n="sv.fre">Florida Real Estate</span></button>
+              <button class="select-card" data-value="Alternative Assets"><span class="icon">💎</span> <span data-i18n="ob.i7">Alternative Assets</span></button>
+              <button class="select-card" data-value="Risk Management"><span class="icon">🛡️</span> <span data-i18n="sv.rm">Risk Management</span></button>
             </div>
           </div>
 
           <div class="selector-group">
-            <h3>What is your experience level?</h3>
-            <p class="hint">This helps us customize the conversation.</p>
+            <h3 data-i18n="ob.q3">What is your experience level?</h3>
+            <p class="hint" data-i18n="ob.h3">This helps us customize the conversation.</p>
             <div class="card-grid selectable-group experience-grid" data-group="experience">
-              <button class="select-card" data-value="Beginner"><span class="icon">🌱</span> Beginner</button>
-              <button class="select-card" data-value="Intermediate"><span class="icon">🔥</span> Intermediate</button>
-              <button class="select-card" data-value="Advanced"><span class="icon">🚀</span> Advanced</button>
+              <button class="select-card" data-value="Beginner"><span class="icon">🌱</span> <span data-i18n="ob.e1">Beginner</span></button>
+              <button class="select-card" data-value="Intermediate"><span class="icon">🔥</span> <span data-i18n="ob.e2">Intermediate</span></button>
+              <button class="select-card" data-value="Advanced"><span class="icon">🚀</span> <span data-i18n="ob.e3">Advanced</span></button>
             </div>
           </div>
+
+          <div class="ob-next" id="obNext" hidden></div>
 
           <div class="selector-actions">
-            <a class="btn btn-primary" id="profileCta" href="#contact">Continue</a>
-            <button class="btn btn-outline" id="resetProfile" type="button">Reset Choices</button>
+            <a class="btn btn-primary" id="profileCta" href="#contact" data-i18n="ob.continue">Continue</a>
+            <button class="btn btn-outline" id="resetProfile" type="button" data-i18n="ob.reset">Reset Choices</button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- SERVICES -->
     <section id="services">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Integrated services for capital growth and protection.</h2>
-          <p>VCC50000 connects market intelligence, portfolio thinking, and real estate analysis into one strategic investment framework.</p>
+          <h2 data-i18n="sv.title">Integrated services for capital growth and protection.</h2>
+          <p data-i18n="sv.lead">VCC50000 connects market intelligence, portfolio thinking, and real estate analysis into one strategic investment framework.</p>
         </div>
 
         <div class="services-grid">
           <article class="service-card reveal">
             <div class="service-icon">📊</div>
-            <h3>Asset Management</h3>
-            <p>Capital allocation, portfolio monitoring, diversification frameworks, and risk-adjusted decision support.</p>
+            <h3 data-i18n="sv.am">Asset Management</h3>
+            <p data-i18n="sv.am.d">Capital allocation, portfolio monitoring, diversification frameworks, and risk-adjusted decision support.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.am.x">allocation plan with thresholds and a quarterly A–E review.</span></div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon">🧭</div>
-            <h3>Portfolio Advisory</h3>
-            <p>Custom portfolio structure across stocks, ETFs, fixed income, real estate, and alternative assets.</p>
+            <h3 data-i18n="sv.pa">Portfolio Advisory</h3>
+            <p data-i18n="sv.pa.d">Custom portfolio structure across stocks, ETFs, fixed income, real estate, and alternative assets.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.pa.x">target allocation, rebalancing rules, and drift alerts.</span></div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon">⚡</div>
-            <h3>Trading Intelligence</h3>
-            <p>Market research, watchlists, trade ideas, trend analysis, and disciplined execution frameworks.</p>
+            <h3 data-i18n="sv.ti">Trading Intelligence</h3>
+            <p data-i18n="sv.ti.d">Market research, watchlists, trade ideas, trend analysis, and disciplined execution frameworks.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.ti.x">watchlist with entry, exit and position-size rules written in advance.</span></div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon">📈</div>
-            <h3>Stocks & ETFs</h3>
-            <p>Investment screening, sector rotation, long-term themes, ETF mapping, and market opportunity analysis.</p>
+            <h3 data-i18n="sv.se">Stocks &amp; ETFs</h3>
+            <p data-i18n="sv.se.d">Investment screening, sector rotation, long-term themes, ETF mapping, and market opportunity analysis.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.se.x">screened list scored on the same 5 dimensions as every asset.</span></div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon">🌴</div>
-            <h3>Florida Real Estate</h3>
-            <p>Guidance for buyers and investors evaluating residential, rental, and long-term wealth opportunities in Florida.</p>
+            <h3 data-i18n="sv.fre">Florida Real Estate</h3>
+            <p data-i18n="sv.fre.d">Guidance for buyers and investors evaluating residential, rental, and long-term wealth opportunities in Florida.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.fre.x">a 2-page property Book: where it stands and what to decide.</span></div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon">🛡️</div>
-            <h3>Risk Management</h3>
-            <p>Scenario analysis, position sizing logic, drawdown control, concentration review, and portfolio resilience planning.</p>
+            <h3 data-i18n="sv.rm">Risk Management</h3>
+            <p data-i18n="sv.rm.d">Scenario analysis, position sizing logic, drawdown control, concentration review, and portfolio resilience planning.</p>
+            <div class="deliverable"><b data-i18n="sv.get">You receive:</b> <span data-i18n="sv.rm.x">shock table: how much income each risk takes away.</span></div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- METHOD -->
+    <section id="method">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="me.title">Decisions are scored before capital moves.</h2>
+          <p data-i18n="me.lead">The same method institutional investment committees use, adapted to individual investors, families and companies.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card reveal">
+            <div class="m-num">01</div>
+            <h3 data-i18n="me.1.t">One set of thresholds</h3>
+            <p data-i18n="me.1.d">You and your advisor agree on the minimums: cap rate, cash-on-cash, debt coverage, target return. Every tool reads the same numbers, and every result shows which version it used.</p>
+          </article>
+          <article class="method-card reveal">
+            <div class="m-num">02</div>
+            <h3 data-i18n="me.2.t">An A–E grade you can explain</h3>
+            <p data-i18n="me.2.d">10 ratios in 5 dimensions: profitability, efficiency, cash, resilience and value. Each ratio is anchored on your threshold, so the grade says exactly what pulls it down.</p>
+          </article>
+          <article class="method-card reveal">
+            <div class="m-num">03</div>
+            <h3 data-i18n="me.3.t">Five routes, compared</h3>
+            <p data-i18n="me.3.d">Hold, improve, change the strategy, bring a partner or exit. Each route is projected 10 years and valued at your hurdle rate.</p>
+          </article>
+          <article class="method-card reveal">
+            <div class="m-num">04</div>
+            <h3 data-i18n="me.4.t">A decision tree with probabilities</h3>
+            <p data-i18n="me.4.d">Hundreds of simulated futures (rents, vacancy, insurance, appreciation). A route is accepted only if it meets your target in enough of them.</p>
+          </article>
+          <article class="method-card reveal">
+            <div class="m-num">05</div>
+            <h3 data-i18n="me.5.t">A 2-page Book per asset</h3>
+            <p data-i18n="me.5.d">Page 1: where we stand. Page 2: what we decide, with milestones and the one indicator to follow. Printable, ready for your family or partners.</p>
+          </article>
+          <article class="method-card reveal">
+            <div class="m-num">06</div>
+            <h3 data-i18n="me.6.t">Every number has a label</h3>
+            <p data-i18n="me.6.d">Each figure is marked as your input, a model estimate or an example. What we cannot know is shown as “—”, with the reason.</p>
+          </article>
+        </div>
+
+        <div class="legend-row reveal">
+          <span class="tag tag-input" data-i18n="prov.input">Your input</span>
+          <span class="tag tag-est" data-i18n="prov.est">Estimate</span>
+          <span class="tag tag-example" data-i18n="prov.example">Example</span>
+          <button class="btn btn-outline btn-sm" type="button" data-open-committee>⚙ <span data-i18n="cm.open">Investment thresholds</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLORIDA REAL ESTATE -->
     <section id="real-estate">
       <div class="container split">
         <div class="real-estate-panel reveal">
-          <h2>Florida Real Estate Solutions</h2>
-          <p>
+          <h2 data-i18n="re.title">Florida Real Estate Solutions</h2>
+          <p data-i18n="re.lead">
             We assist local and international clients in identifying, evaluating, and acquiring properties in Florida. From financing orientation to rental potential analysis, VCC50000 provides strategic support throughout the acquisition process.
           </p>
-          <a class="btn btn-primary" href="#contact">Request Property Strategy</a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#analyzer" data-i18n="re.cta2">Analyze a Property</a>
+            <a class="btn btn-outline btn-on-dark" href="#contact" data-i18n="re.cta">Request Property Strategy</a>
+          </div>
         </div>
 
         <div class="real-grid">
           <article class="real-card reveal">
-            <h3>Buyer Representation</h3>
-            <p>Support in defining budget, location, property type, offer strategy, inspection, and closing coordination.</p>
+            <h3 data-i18n="re.1.t">Buyer Representation</h3>
+            <p data-i18n="re.1.d">Support in defining budget, location, property type, offer strategy, inspection, and closing coordination.</p>
           </article>
           <article class="real-card reveal">
-            <h3>Investment Screening</h3>
-            <p>Property analysis based on area, rent potential, HOA fees, insurance, taxes, and resale perspective.</p>
+            <h3 data-i18n="re.2.t">Investment Screening</h3>
+            <p data-i18n="re.2.d">Property analysis based on area, rent potential, HOA fees, insurance, taxes, and resale perspective.</p>
           </article>
           <article class="real-card reveal">
-            <h3>Rental Income Analysis</h3>
-            <p>Evaluation of annual rental, seasonal rental, vacancy assumptions, management costs, and operating expenses.</p>
+            <h3 data-i18n="re.3.t">Rental Income Analysis</h3>
+            <p data-i18n="re.3.d">Evaluation of annual rental, seasonal rental, vacancy assumptions, management costs, and operating expenses.</p>
           </article>
           <article class="real-card reveal">
-            <h3>ROI / Cap Rate Orientation</h3>
-            <p>Clear investment metrics including NOI, cash flow, cap rate, cash-on-cash return, and debt impact.</p>
+            <h3 data-i18n="re.4.t">ROI / Cap Rate Orientation</h3>
+            <p data-i18n="re.4.d">Clear investment metrics including NOI, cash flow, cap rate, cash-on-cash return, and debt impact.</p>
           </article>
           <article class="real-card reveal">
-            <h3>Financing Guidance</h3>
-            <p>Orientation around pre-approval, down payment, lender requirements, closing costs, and cash reserves.</p>
+            <h3 data-i18n="re.5.t">Financing Guidance</h3>
+            <p data-i18n="re.5.d">Orientation around pre-approval, down payment, lender requirements, closing costs, and cash reserves.</p>
           </article>
           <article class="real-card reveal">
-            <h3>Market Selection</h3>
-            <p>Miami, Orlando, Tampa, Fort Lauderdale, Jacksonville, and other Florida markets based on client strategy.</p>
+            <h3 data-i18n="re.6.t">Market Selection</h3>
+            <p data-i18n="re.6.d">Miami, Orlando, Tampa, Fort Lauderdale, Jacksonville, and other Florida markets based on client strategy.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- PROPERTY ANALYZER -->
+    <section id="analyzer">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="an.title">Property Analyzer: grade, routes and decision in one screen.</h2>
+          <p data-i18n="an.lead">Enter a Florida rental property. The model scores it A–E, compares five routes over 10 years and recommends one using your thresholds.</p>
+        </div>
+        <div class="tool" id="analyzerTool"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO CHECK -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="pf.title">Portfolio Check: is your allocation built for your profile?</h2>
+          <p data-i18n="pf.lead">Enter what you hold by asset class. You get diversification, liquidity and risk fit graded A–E, plus the next move.</p>
+        </div>
+        <div class="tool" id="portfolioTool"></div>
+      </div>
+    </section>
+
+    <!-- ASSISTANT -->
     <section id="assistant">
       <div class="container">
         <div class="assistant-section reveal">
           <div>
-            <h2>Access the VCC50000 AI Assistant.</h2>
-            <p>
+            <h2 data-i18n="ai.title">Access the VCC50000 AI Assistant.</h2>
+            <p data-i18n="ai.lead">
               Use the assistant as a guided entry point for asset management orientation, market intelligence questions, portfolio preparation, and Florida real estate buyer support.
             </p>
           </div>
           <div class="assistant-box">
             <strong>VCC50000.ai Assistant</strong>
-            <span>Connect directly with the GPT assistant for structured guidance before scheduling a consultation.</span>
-            <a class="btn btn-primary" data-gpt-link href="https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai" target="_blank" rel="noopener">Launch GPT Assistant</a>
+            <span data-i18n="ai.box">Connect directly with the GPT assistant for structured guidance before scheduling a consultation.</span>
+            <a class="btn btn-primary" data-gpt-link href="https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai" target="_blank" rel="noopener" data-i18n="ai.cta">Launch GPT Assistant</a>
             <button class="btn btn-red assistant-red-btn" type="button" data-principal-advisor>Asesor Principal.ai</button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- PROCESS -->
     <section id="process">
       <div class="container">
         <div class="section-head reveal">
-          <h2>A disciplined process for every investor profile.</h2>
-          <p>From discovery to execution, the goal is to define the right strategy before deploying capital.</p>
+          <h2 data-i18n="pr.title">A disciplined process for every investor profile.</h2>
+          <p data-i18n="pr.lead">From discovery to execution, the goal is to define the right strategy before deploying capital.</p>
         </div>
 
         <div class="process">
           <article class="process-step reveal">
             <div class="num">1</div>
-            <h3>Discovery</h3>
-            <p>We identify your goals, experience, timeline, risk profile, budget, and preferred asset classes.</p>
+            <h3 data-i18n="pr.1.t">Discovery</h3>
+            <p data-i18n="pr.1.d">We identify your goals, experience, timeline, risk profile, budget, and preferred asset classes.</p>
+            <div class="out"><b data-i18n="pr.out">Output:</b> <span data-i18n="pr.1.o">investor profile</span></div>
           </article>
           <article class="process-step reveal">
             <div class="num">2</div>
-            <h3>Strategy</h3>
-            <p>We build a structured plan around allocation, markets, real estate, liquidity, and expected outcomes.</p>
+            <h3 data-i18n="pr.2.t">Strategy</h3>
+            <p data-i18n="pr.2.d">We build a structured plan around allocation, markets, real estate, liquidity, and expected outcomes.</p>
+            <div class="out"><b data-i18n="pr.out">Output:</b> <span data-i18n="pr.2.o">agreed thresholds and target allocation</span></div>
           </article>
           <article class="process-step reveal">
             <div class="num">3</div>
-            <h3>Analysis</h3>
-            <p>We evaluate opportunities using data, comparable assets, risk factors, and capital efficiency.</p>
+            <h3 data-i18n="pr.3.t">Analysis</h3>
+            <p data-i18n="pr.3.d">We evaluate opportunities using data, comparable assets, risk factors, and capital efficiency.</p>
+            <div class="out"><b data-i18n="pr.out">Output:</b> <span data-i18n="pr.3.o">A–E grade and route per asset</span></div>
           </article>
           <article class="process-step reveal">
             <div class="num">4</div>
-            <h3>Execution</h3>
-            <p>We guide next steps, documentation, partner coordination, monitoring, and strategic review.</p>
+            <h3 data-i18n="pr.4.t">Execution</h3>
+            <p data-i18n="pr.4.d">We guide next steps, documentation, partner coordination, monitoring, and strategic review.</p>
+            <div class="out"><b data-i18n="pr.out">Output:</b> <span data-i18n="pr.4.o">2-page Book, milestones and one KPI to track</span></div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact">
       <div class="container">
         <div class="contact reveal">
           <div>
-            <h2>Build your investment strategy with VCC50000.</h2>
-            <p>
+            <h2 data-i18n="ct.title">Build your investment strategy with VCC50000.</h2>
+            <p data-i18n="ct.lead">
               Tell us what you want to achieve. We will help you organize the next step across asset management, market intelligence, trading strategy, or Florida real estate.
             </p>
             <div class="contact-list">
-              <div>📍 Focus: United States · Florida Real Estate</div>
+              <div>📍 <span data-i18n="ct.focus">Focus: United States · Florida Real Estate</span></div>
               <div>📧 Email: contact@vcc50000.com</div>
               <div>💬 WhatsApp: +1 000 000 0000</div>
-              <div>🕒 Consultation by appointment</div>
+              <div>🕒 <span data-i18n="ct.appt">Consultation by appointment</span></div>
             </div>
-            <p class="disclaimer">
-              Replace the email and phone with your official company contact information before publishing.
-            </p>
           </div>
 
           <form id="contactForm">
             <div class="form-row">
-              <input type="text" name="name" placeholder="Full name" required />
-              <input type="email" name="email" placeholder="Email address" required />
+              <input type="text" name="name" placeholder="Full name" data-i18n-ph="ct.name" required />
+              <input type="email" name="email" placeholder="Email address" data-i18n-ph="ct.email" required />
             </div>
             <div class="form-row">
               <select name="service" required>
-                <option value="">Service of interest</option>
-                <option>Asset Management</option>
-                <option>Portfolio Advisory</option>
-                <option>Trading Intelligence</option>
-                <option>Stocks & ETFs</option>
-                <option>Florida Real Estate</option>
-                <option>Risk Management</option>
+                <option value="" data-i18n="ct.service">Service of interest</option>
+                <option value="Asset Management" data-i18n="sv.am">Asset Management</option>
+                <option value="Portfolio Advisory" data-i18n="sv.pa">Portfolio Advisory</option>
+                <option value="Trading Intelligence" data-i18n="sv.ti">Trading Intelligence</option>
+                <option value="Stocks & ETFs" data-i18n="sv.se">Stocks &amp; ETFs</option>
+                <option value="Florida Real Estate" data-i18n="sv.fre">Florida Real Estate</option>
+                <option value="Risk Management" data-i18n="sv.rm">Risk Management</option>
               </select>
               <select name="budget">
-                <option value="">Investment range</option>
-                <option>Under $100,000</option>
+                <option value="" data-i18n="ct.range">Investment range</option>
+                <option data-i18n="ct.r1">Under $100,000</option>
                 <option>$100,000 - $250,000</option>
                 <option>$250,000 - $500,000</option>
                 <option>$500,000 - $1,000,000</option>
                 <option>$1,000,000+</option>
               </select>
             </div>
-            <textarea name="message" placeholder="Tell us about your objective"></textarea>
+            <textarea name="message" placeholder="Tell us about your objective" data-i18n-ph="ct.msg"></textarea>
+            <label class="check"><input type="checkbox" id="attachAnalysis" checked /> <span data-i18n="ct.attach">Attach my profile and latest analysis summary</span></label>
             <input type="hidden" id="profileSummary" name="profileSummary" />
-            <button class="btn btn-primary" type="submit">Prepare Message</button>
-            <p class="disclaimer" id="formNote">
-              This form opens an email draft. For a live CRM form, connect Formspree, HubSpot, Zapier, or your preferred backend.
+            <button class="btn btn-primary" type="submit" data-i18n="ct.submit">Prepare Message</button>
+            <p class="disclaimer" id="formNote" data-i18n="ct.note">
+              This form opens an email draft in your mail app. Nothing is sent until you press send.
             </p>
           </form>
         </div>
@@ -364,34 +450,58 @@
       <div class="advisor-panel-head">
         <span class="advisor-badge">OpenAI Agent</span>
         <h2 id="advisorTitle">Asesor Principal.ai</h2>
-        <p>Escribe el tema o pregunta que quieres consultar. El mensaje se envía de forma segura a tu backend, que invoca el prompt creado en OpenAI.</p>
+        <p data-i18n="adv.lead">Escribe el tema o pregunta que quieres consultar. El mensaje se envía de forma segura a tu backend, que invoca el prompt creado en OpenAI.</p>
       </div>
 
       <div class="advisor-messages" id="advisorMessages" aria-live="polite">
-        <div class="advisor-message assistant">
+        <div class="advisor-message assistant" data-i18n="adv.hello">
           Hola, soy Asesor Principal.ai. Cuéntame el tema que quieres revisar.
         </div>
       </div>
 
       <form class="advisor-form" id="advisorForm">
-        <textarea id="advisorInput" name="message" placeholder="Ejemplo: necesito orientación para estructurar una estrategia de inversión..." required></textarea>
-        <button class="btn btn-red" id="advisorSubmit" type="submit">Enviar</button>
+        <textarea id="advisorInput" name="message" placeholder="Ejemplo: necesito orientación para estructurar una estrategia de inversión..." data-i18n-ph="adv.ph" required></textarea>
+        <button class="btn btn-red" id="advisorSubmit" type="submit" data-i18n="adv.send">Enviar</button>
       </form>
-      <p class="advisor-note">La API Key se usa solo en el servidor. Nunca la coloques en el HTML ni en app.js.</p>
+      <label class="check advisor-ctx"><input type="checkbox" id="advisorContext" checked /> <span data-i18n="adv.ctx">Incluir mi perfil y el último análisis como contexto</span></label>
     </section>
   </div>
 
+  <!-- Investment thresholds panel (single source of truth) -->
+  <div class="advisor-modal" id="committeeModal" aria-hidden="true">
+    <div class="advisor-modal-backdrop" data-committee-close></div>
+    <section class="advisor-panel committee-panel" role="dialog" aria-modal="true" aria-labelledby="committeeTitle">
+      <button class="advisor-close" type="button" data-committee-close aria-label="Close">×</button>
+      <div class="advisor-panel-head">
+        <span class="advisor-badge badge-gold" data-i18n="cm.badge">Single source of truth</span>
+        <h2 id="committeeTitle" data-i18n="cm.title">Investment thresholds</h2>
+        <p data-i18n="cm.lead">Every grade, route and Book reads these values. Change them and all results update, stamped with a new version code.</p>
+      </div>
+      <div id="committeeBody"></div>
+    </section>
+  </div>
+
+  <!-- Printable Book (2 A4 pages) -->
+  <div id="book" aria-hidden="true"></div>
+
   <footer>
     <div class="container footer-grid">
-      <div>© <span id="year"></span> VCC50000. All rights reserved.</div>
+      <div>© <span id="year"></span> VCC50000. <span data-i18n="ft.rights">All rights reserved.</span></div>
       <div>Asset Management · Trading Intelligence · Florida Real Estate</div>
-      <div>
-        Informational content only. Services may be subject to applicable licenses, registrations, and professional requirements.
+      <div data-i18n="ft.legal">
+        Informational content only. The analyzer and portfolio check are illustrative models, not investment, tax or legal advice. Services may be subject to applicable licenses, registrations, and professional requirements.
       </div>
     </div>
   </footer>
 
   <script src="./config.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/committee.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/grade.js"></script>
+  <script src="./js/portfolio.js"></script>
+  <script src="./js/book.js"></script>
+  <script src="./js/tools.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
