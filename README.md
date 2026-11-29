@@ -32,7 +32,7 @@ npm start
 Abre:
 
 ```txt
-http://localhost:3000
+http://localhost:3000/health
 ```
 
 En `.env` configura:
@@ -42,7 +42,7 @@ OPENAI_API_KEY=sk-proj_tu_api_key_real
 OPENAI_PRINCIPAL_PROMPT_ID=pmpt_6a0bba6d1fd4819786666591bafceb9e08591b2d4759ba51
 OPENAI_PRINCIPAL_PROMPT_VERSION=1
 PORT=3000
-CORS_ORIGIN=*
+CORS_ORIGIN=https://vcc5000000.github.io
 ```
 
 ## Opción B: GitHub Pages + backend externo

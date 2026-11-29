@@ -1,0 +1,16 @@
+# Render Blueprint: crea el servicio del asesor. La clave se escribe en Render, nunca en este archivo.
+services:
+  - type: web
+    name: vcc50000-asesor
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://vcc5000000.github.io
+      - key: NODE_VERSION
+        value: "20"
