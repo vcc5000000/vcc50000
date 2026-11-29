@@ -1,6 +1,6 @@
 // Official VCC50000 AI Assistant link
 const GPT_ASSISTANT_URL = 'https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai';
-const CONTACT = Object.assign({ email: 'contact@vcc50000.com', whatsapp: '' }, window.VCC50000_CONTACT || {});
+const CONTACT = Object.assign({ email: 'vcc5000000@gmail.com', whatsapp: '' }, window.VCC50000_CONTACT || {});
 const CONTACT_EMAIL = CONTACT.email;
 
 const VCC = window.VCC;
