@@ -5,8 +5,17 @@
   const VCC = (window.VCC = window.VCC || {});
 
   const ES = {
-    'nav.services': 'Servicios', 'nav.method': 'Método', 'nav.analyzer': 'Analizador', 'nav.portfolio': 'Portafolio',
-    'nav.re': 'Florida', 'nav.tools': 'Herramientas',
+    'nav.services': 'Servicios', 'nav.method': 'Método', 'nav.analyzer': 'Analizador de propiedades', 'nav.portfolio': 'Chequeo de portafolio',
+    'nav.re': 'Bienes raíces en Florida', 'nav.tools': 'Herramientas', 'nav.home': 'Inicio', 'nav.about': 'Nosotros', 'nav.allsv': 'Todos los servicios', 'nav.plan': 'Mi plan', 'nav.p1': '1. Perfil de inversor', 'nav.p2': '2. Portafolio', 'nav.p3': '3. Proyección', 'nav.svtools': 'Herramientas por servicio', 'nav.ai': 'Asistente de IA', 'nav.faq': 'Preguntas', 'nav.skip': 'Ir al contenido',
+    'pl.1.t': 'Paso 1: tu perfil de inversor.', 'pl.1.d': 'Diez respuestas definen cuánto riesgo quieres y puedes asumir. Con ellas se construye tu portafolio.',
+    'pl.2.t': 'Paso 2: tu portafolio.', 'pl.2.d': 'Compara escenarios para tu perfil, elige uno y ajústalo. Los bienes raíces son uno de los tipos de inversión.',
+    'pl.3.t': 'Paso 3: rentabilidad proyectada a 1, 3, 5 y 10 años.', 'pl.3.d': 'Mira cada tipo de inversión por separado y el portafolio completo.',
+    'fl.t': 'De tu perfil a un portafolio proyectado.', 'fl.d': 'Tres pasos, en orden. Puedes cambiar cualquier respuesta después.', 'fl.1.t': 'Perfil de inversor', 'fl.1.d': 'Responde diez preguntas sobre metas, plazo, reservas y reacción ante pérdidas.', 'fl.2.t': 'Portafolio', 'fl.2.d': 'Elige un escenario y decide cuánto va a acciones, renta fija, bienes raíces y otros tipos.', 'fl.3.t': 'Proyección', 'fl.3.d': 'Compara la rentabilidad a 1, 3, 5 y 10 años, por tipo y en total.',
+    'ab.t': 'Un solo marco para mercados, portafolios y bienes raíces en Florida.', 'ab.1': 'VCC50000 ayuda a los inversionistas a tomar mejores decisiones en portafolios, inteligencia de mercado, marcos de trading y oportunidades inmobiliarias en Florida.', 'ab.2': 'Atendemos a inversionistas individuales, traders activos, compradores de inmuebles, family offices y empresas. La meta es definir la estrategia correcta antes de invertir el capital.',
+    'fq.t': 'Preguntas frecuentes', 'fq.1.q': '¿Debo completar primero el perfil?', 'fq.1.a': 'Sí. El portafolio y la proyección usan tus respuestas. El analizador de propiedades y las demás herramientas se pueden abrir sin perfil.', 'fq.2.q': '¿Los bienes raíces hacen parte del portafolio?', 'fq.2.a': 'Sí. Son uno de siete tipos de inversión. Puedes usar un supuesto general o la propiedad que analizaste.', 'fq.3.q': '¿La rentabilidad proyectada está garantizada?', 'fq.3.a': 'No. Son estimaciones con supuestos que puedes cambiar. El resultado real puede ser menor y puedes perder dinero.', 'fq.4.q': '¿Por qué una propiedad puede dar negativo a un año?', 'fq.4.a': 'Porque supone venderla ese año, y los costos de venta pesan más en plazos cortos.', 'fq.5.q': '¿Dónde se guarda mi información?', 'fq.5.a': 'Tus respuestas y cifras se guardan en este navegador. Solo salen si envías un correo, eliges compartirlas con el asesor o usas un servicio externo.',
+    'lg.p.t': 'Privacidad', 'lg.p.1': 'Este sitio no tiene cuentas. Tu perfil, portafolio y cifras se guardan en tu navegador; borra los datos del sitio para eliminarlos o usa el botón de abajo.', 'lg.p.2': 'El formulario de contacto prepara un correo en tu propia aplicación. El chat del asesor envía tu mensaje a su servicio solo cuando está conectado, y tu análisis solo si marcas esa opción. Los enlaces a ChatGPT y WhatsApp abren servicios externos con sus propias políticas. El sitio está alojado en GitHub Pages, que puede registrar datos técnicos de la visita.', 'lg.clear': 'Borrar mis datos de este navegador',
+    'lg.t.t': 'Términos y aviso legal', 'lg.t.1': 'El contenido y las herramientas son informativos e ilustrativos. No son asesoría de inversión, tributaria ni legal, ni una oferta de compra o venta. Las proyecciones no son garantías e invertir puede causar pérdidas.', 'lg.t.2': 'Los servicios pueden estar sujetos a licencias, registros y requisitos profesionales aplicables. Consulta a profesionales con licencia antes de decidir.',
+    'ft.tag': 'Gestión de activos · Inteligencia de trading · Bienes raíces en Florida', 'ft.company': 'Compañía',
     'go.pf': 'Revisar mi asignación', 'go.tr': 'Crear un plan de trading', 'go.se': 'Calificar acciones y ETFs', 'go.an': 'Analizar una propiedad', 'go.rk': 'Probar mi portafolio', 'go.by': 'Abrir la ruta del comprador', 'go.rn': 'Comparar tipos de renta', 'go.fi': 'Revisar mi financiación', 'go.mk': 'Comparar mercados',
     'tb.title': 'Herramientas: una respuesta práctica para cada servicio.', 'tb.lead': 'Trading, acciones y ETFs, riesgo, financiación, rentas, mercados y la ruta del comprador. Tus cifras se quedan en este navegador.', 'ct.copy': 'Copiar mensaje', 'nav.contact': 'Contacto', 'cta.book': 'Agendar consulta',
 
@@ -19,11 +28,11 @@
     'dash.sub': 'Ejemplo en vivo · Propiedad de renta en Florida', 'dash.status': 'Modelo en vivo',
     'dash.chart': 'Valor de cada ruta · VPN a la tasa mínima', 'dash.prov': 'Datos ilustrativos. Usa tus propias cifras en el analizador.',
 
-    'ob.q1': '¿Qué tipo de cliente eres?', 'ob.h1': 'Elige el perfil que mejor describe tu objetivo actual.',
+    'ob.q1': '1. ¿Qué tipo de cliente eres?', 'ob.h1': 'Elige el perfil que mejor describe tu objetivo actual.',
     'ob.c1': 'Inversionista individual', 'ob.c2': 'Trader activo', 'ob.c3': 'Comprador de inmuebles', 'ob.c4': 'Family office / Empresa',
-    'ob.q2': '¿Qué te interesa más?', 'ob.h2': 'Puedes elegir varias áreas.',
+    'ob.q2': '2. ¿Qué te interesa más?', 'ob.h2': 'Puedes elegir varias áreas.',
     'ob.i4': 'Estrategias de trading', 'ob.i5': 'Investigación de mercado', 'ob.i7': 'Activos alternativos',
-    'ob.q3': '¿Cuál es tu nivel de experiencia?', 'ob.h3': 'Así adaptamos la conversación.',
+    'ob.q3': '3. ¿Cuál es tu nivel de experiencia?', 'ob.h3': 'Así adaptamos la conversación.',
     'ob.e1': 'Principiante', 'ob.e2': 'Intermedio', 'ob.e3': 'Avanzado',
     'ob.continue': 'Continuar', 'ob.reset': 'Borrar selección',
 
@@ -95,7 +104,7 @@
     'cm.badge': 'Fuente única', 'cm.title': 'Umbrales de inversión',
     'cm.lead': 'Cada nota, ruta y Book lee estos valores. Si los cambias, todos los resultados se actualizan con un nuevo código de versión.',
     'ft.rights': 'Todos los derechos reservados.',
-    'ft.legal': 'Contenido informativo. El analizador y el chequeo de portafolio son modelos ilustrativos, no asesoría de inversión, tributaria ni legal. Los servicios pueden estar sujetos a licencias, registros y requisitos profesionales aplicables.'
+    'ft.legal': 'Contenido informativo. El plan, el analizador y las herramientas son modelos ilustrativos, no asesoría de inversión, tributaria ni legal. Los servicios pueden estar sujetos a licencias, registros y requisitos profesionales aplicables.'
   };
 
   // Overrides where the English text in the HTML is Spanish (advisor modal).

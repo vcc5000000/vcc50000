@@ -11,7 +11,6 @@ const mobileToggle = document.getElementById('mobileToggle');
 const profileCta = document.getElementById('profileCta');
 const resetProfile = document.getElementById('resetProfile');
 const profileSummary = document.getElementById('profileSummary');
-const obNext = document.getElementById('obNext');
 const form = document.getElementById('contactForm');
 const advisorModal = document.getElementById('advisorModal');
 const advisorForm = document.getElementById('advisorForm');
@@ -23,12 +22,18 @@ const ASESOR_API_ENDPOINT = window.VCC50000_ASESOR_API_URL || (isStaticHost ? ''
 let advisorPreviousResponseId = null;
 
 const profile = { client: '', interest: [], experience: '' };
+try {
+  const saved = JSON.parse(localStorage.getItem('vcc-profile') || 'null');
+  if (saved) { profile.client = String(saved.client || ''); profile.experience = String(saved.experience || ''); if (Array.isArray(saved.interest)) profile.interest = saved.interest.map(String); }
+} catch (e) {}
+VCC.profileBase = profile;
 
 // ---------- i18n + tools ----------
 VCC.i18n.init();
 VCC.tools.renderAll();
-VCC.i18n.onChange(() => { VCC.tools.renderAll(); updateProfileSummary(); });
+VCC.i18n.onChange(() => { VCC.tools.renderAll(); VCC.plan.renderAll(); updateProfileSummary(); });
 VCC.committee.onChange(() => VCC.tools.renderAll());
+VCC.plan.renderAll();
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => VCC.i18n.setLang(b.dataset.lang)));
 
 const year = document.getElementById('year');
@@ -53,6 +58,10 @@ if (mobileToggle && nav) {
     const open = nav.classList.toggle('open');
     mobileToggle.setAttribute('aria-expanded', String(open));
   });
+  const closeSubs = (except) => nav.querySelectorAll('.sub-btn').forEach((b) => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.parentElement.classList.remove('open'); } });
+  nav.querySelectorAll('.sub-btn').forEach((b) => b.addEventListener('click', () => { closeSubs(b); const o = b.parentElement.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub') || e.target.closest('.sub-menu a')) closeSubs(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSubs(); });
   nav.querySelectorAll('.nav-links a, .nav-actions a').forEach((a) => a.addEventListener('click', () => {
     nav.classList.remove('open');
     mobileToggle.setAttribute('aria-expanded', 'false');
@@ -65,7 +74,9 @@ document.querySelectorAll('.selectable-group').forEach((group) => {
   const isMultiple = group.classList.contains('multiple');
 
   group.querySelectorAll('.select-card').forEach((card) => {
-    card.setAttribute('aria-pressed', 'false');
+    const was = isMultiple ? profile[groupName].includes(card.dataset.value) : profile[groupName] === card.dataset.value;
+    card.classList.toggle('selected', was);
+    card.setAttribute('aria-pressed', String(was));
     card.addEventListener('click', () => {
       const value = card.dataset.value;
       if (isMultiple) {
@@ -87,6 +98,7 @@ if (resetProfile) {
   resetProfile.addEventListener('click', () => {
     profile.client = ''; profile.interest = []; profile.experience = '';
     document.querySelectorAll('.select-card').forEach((card) => { card.classList.remove('selected'); card.setAttribute('aria-pressed', 'false'); });
+    VCC.plan.reset();
     updateProfileSummary();
   });
 }
@@ -99,33 +111,16 @@ function updateProfileSummary() {
   ].filter(Boolean).join(' | ');
 
   if (profileSummary) profileSummary.value = summary;
-  if (profileCta) profileCta.textContent = summary ? t('ob.withProfile') : t('ob.continue');
-
-  document.querySelectorAll('[data-dot]').forEach((d) => {
-    const v = profile[d.dataset.dot];
-    d.classList.toggle('active', Array.isArray(v) ? v.length > 0 : !!v);
-  });
-
-  // Suggested next step: route the profile to the right tool.
-  if (obNext) {
-    const steps = [];
-    const re = profile.client === 'Real Estate Buyer' || profile.interest.includes('Florida Real Estate');
-    const pf = ['Individual Investor', 'Family Office / Company'].includes(profile.client) ||
-      ['Asset Management', 'Portfolio Advisory', 'Stocks & ETFs', 'Risk Management', 'Alternative Assets'].some((i) => profile.interest.includes(i));
-    const tr = profile.client === 'Active Trader' || ['Trading Strategies', 'Market Research'].some((i) => profile.interest.includes(i));
-    if (re) steps.push(`<a class="btn btn-dark btn-sm" href="#analyzer">${t('ob.next.re')}</a>`);
-    if (pf) steps.push(`<a class="btn btn-dark btn-sm" href="#portfolio">${t('ob.next.pf')}</a>`);
-    if (tr) steps.push(`<a class="btn btn-dark btn-sm" href="#toolbox" data-tool="trading">${t('go.tr')}</a>`);
-    obNext.hidden = !steps.length;
-    obNext.innerHTML = steps.length ? `<b>${t('ob.next.t')}</b><div>${steps.join('')}</div>` : '';
-  }
+  try { localStorage.setItem('vcc-profile', JSON.stringify(profile)); } catch (e) {}
+  VCC.plan.afterProfile();
 }
+if (profileCta) profileCta.addEventListener('click', (e) => { if (profileCta.getAttribute('aria-disabled') === 'true') { e.preventDefault(); document.getElementById('planResult').scrollIntoView({ block: 'center' }); } });
 
 // ---------- Contact (mailto draft or copy) ----------
 function contactText() {
   const data = new FormData(form), es = VCC.i18n.lang === 'es', L = (en, sp) => (es ? sp : en);
   const attach = document.getElementById('attachAnalysis');
-  const extra = attach && attach.checked ? [VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n') : '';
+  const extra = attach && attach.checked ? [VCC.lastPlan, VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n') : '';
   return `${L('Name', 'Nombre')}: ${data.get('name')}\nEmail: ${data.get('email')}\n${L('Service', 'Servicio')}: ${data.get('service')}\n` +
     `${L('Investment range', 'Rango de inversión')}: ${data.get('budget') || '—'}\n` +
     (attach && attach.checked ? `${L('Investor profile', 'Perfil')}: ${(profileSummary && profileSummary.value) || '—'}\n` : '') +
@@ -187,7 +182,6 @@ function setAdvisorLoading(isLoading) {
 // Delegated so buttons rendered later (onboarding next step) also work.
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-principal-advisor]')) openAdvisorModal();
-  const dyn = e.target.closest('#obNext [data-tool]'); if (dyn) VCC.services.open(dyn.dataset.tool);
   if (e.target.closest('[data-advisor-close]')) closeAdvisorModal();
   if (e.target.closest('[data-open-committee]')) VCC.committee.open();
   if (e.target.closest('[data-committee-close]')) VCC.committee.close();
@@ -223,7 +217,7 @@ if (advisorForm) {
 
     const ctxBox = document.getElementById('advisorContext');
     const context = ctxBox && ctxBox.checked
-      ? [profileSummary && profileSummary.value, VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n')
+      ? [profileSummary && profileSummary.value, VCC.lastPlan, VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n')
       : '';
 
     try {
@@ -273,3 +267,29 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
 }
 
 updateProfileSummary();
+
+// ---------- Pages: one view at a time, addressed by #anchor ----------
+const views = [...document.querySelectorAll('main > section[data-view]')];
+function route() {
+  let target = null;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+  if (target && target.id === 'main') return;
+  const sec = (target && target.closest('section[data-view]')) || document.getElementById('home');
+  const view = sec.dataset.view;
+  views.forEach((s) => { s.hidden = s.dataset.view !== view; });
+  // My plan and Tools show one screen at a time.
+  if (view === 'plan' || view === 'tools') views.forEach((s) => { if (s.dataset.view === view) s.hidden = s !== sec; });
+  document.querySelectorAll('[data-nav]').forEach((n) => { if (n.dataset.nav === view) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
+  const first = views.find((s) => !s.hidden);
+  if (sec === first) window.scrollTo({ top: 0, behavior: 'instant' }); else sec.scrollIntoView({ behavior: 'instant' });
+}
+window.addEventListener('hashchange', route);
+route();
+
+const clearData = document.getElementById('clearData');
+if (clearData) clearData.addEventListener('click', () => {
+  const msg = VCC.i18n.lang === 'es' ? '¿Borrar tu perfil, portafolio y cifras de este navegador? No se puede deshacer.' : 'Erase your profile, portfolio and figures from this browser? This cannot be undone.';
+  if (!window.confirm(msg)) return;
+  try { Object.keys(localStorage).filter((k) => k.startsWith('vcc-')).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  location.hash = '#home'; location.reload();
+});

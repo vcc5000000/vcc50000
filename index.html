@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VCC50000 | Asset Management, Trading & Florida Real Estate</title>
   <meta name="description" content="VCC50000 provides asset management solutions, market intelligence, portfolio advisory, trading frameworks, and Florida real estate guidance, with a disciplined, data-backed decision method." />
-  <link rel="stylesheet" href="./styles.css?v=20261128c" />
-  <link rel="stylesheet" href="./tools.css?v=20261128c" />
+  <link rel="stylesheet" href="./styles.css?v=20261128f" />
+  <link rel="stylesheet" href="./tools.css?v=20261128f" />
 </head>
 <body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
   <header class="topbar">
     <div class="container nav" id="nav">
       <a href="#home" class="brand" aria-label="VCC50000 home">
@@ -21,13 +22,13 @@
 
       <div class="nav-menu" id="navMenu">
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#services" data-i18n="nav.services">Services</a>
-          <a href="#method" data-i18n="nav.method">Method</a>
-          <a href="#real-estate" data-i18n="nav.re">Florida</a>
-          <a href="#analyzer" data-i18n="nav.analyzer">Analyzer</a>
-          <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-          <a href="#toolbox" data-i18n="nav.tools">Tools</a>
-          <a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+          <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
+          <div class="has-sub"><button type="button" class="sub-btn" aria-expanded="false" data-nav="services"><span data-i18n="nav.services">Services</span></button><div class="sub-menu"><a href="#services" data-i18n="nav.allsv">All services</a><a href="#real-estate" data-i18n="nav.re">Florida real estate</a></div></div>
+          <div class="has-sub"><button type="button" class="sub-btn" aria-expanded="false" data-nav="plan"><span data-i18n="nav.plan">My plan</span></button><div class="sub-menu"><a href="#onboarding" data-i18n="nav.p1">1. Investor profile</a><a href="#build" data-i18n="nav.p2">2. Portfolio</a><a href="#projection" data-i18n="nav.p3">3. Projection</a></div></div>
+          <div class="has-sub"><button type="button" class="sub-btn" aria-expanded="false" data-nav="tools"><span data-i18n="nav.tools">Tools</span></button><div class="sub-menu"><a href="#analyzer" data-i18n="nav.analyzer">Property analyzer</a><a href="#portfolio" data-i18n="nav.portfolio">Portfolio check</a><a href="#toolbox" data-i18n="nav.svtools">Service tools</a><a href="#assistant" data-i18n="nav.ai">AI assistant</a></div></div>
+          <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
+          <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
@@ -44,9 +45,9 @@
     </div>
   </header>
 
-  <main id="home">
+  <main id="main" tabindex="-1">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="home" data-view="home">
       <div class="container hero-grid">
         <div class="reveal">
           <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">Multi-Asset Strategy · Markets · Florida Real Estate</span></div>
@@ -101,17 +102,15 @@
     </section>
 
     <!-- ONBOARDING -->
-    <section id="onboarding">
+    <section id="onboarding" data-view="plan">
       <div class="container">
+        <div class="stepper" data-stepper="1"></div>
+        <div class="section-head"><h2 data-i18n="pl.1.t">Step 1: your investor profile.</h2><p data-i18n="pl.1.d">Ten answers define how much risk you are willing and able to take. Your portfolio is built from them.</p></div>
         <div class="onboarding reveal">
-          <div class="step-dots" aria-hidden="true">
-            <span class="dot" data-dot="client"></span>
-            <span class="dot" data-dot="interest"></span>
-            <span class="dot" data-dot="experience"></span>
-          </div>
+          
 
           <div class="selector-group">
-            <h3 data-i18n="ob.q1">What type of client are you?</h3>
+            <h3 data-i18n="ob.q1">1. What type of client are you?</h3>
             <p class="hint" data-i18n="ob.h1">Choose the profile that best describes your current objective.</p>
             <div class="card-grid selectable-group" data-group="client">
               <button class="select-card" data-value="Individual Investor"><span class="icon">👤</span> <span data-i18n="ob.c1">Individual Investor</span></button>
@@ -122,7 +121,7 @@
           </div>
 
           <div class="selector-group">
-            <h3 data-i18n="ob.q2">What are you most interested in?</h3>
+            <h3 data-i18n="ob.q2">2. What are you most interested in?</h3>
             <p class="hint" data-i18n="ob.h2">You may select multiple areas.</p>
             <div class="card-grid selectable-group multiple" data-group="interest">
               <button class="select-card" data-value="Asset Management"><span class="icon">📊</span> <span data-i18n="sv.am">Asset Management</span></button>
@@ -137,7 +136,7 @@
           </div>
 
           <div class="selector-group">
-            <h3 data-i18n="ob.q3">What is your experience level?</h3>
+            <h3 data-i18n="ob.q3">3. What is your experience level?</h3>
             <p class="hint" data-i18n="ob.h3">This helps us customize the conversation.</p>
             <div class="card-grid selectable-group experience-grid" data-group="experience">
               <button class="select-card" data-value="Beginner"><span class="icon">🌱</span> <span data-i18n="ob.e1">Beginner</span></button>
@@ -146,18 +145,43 @@
             </div>
           </div>
 
-          <div class="ob-next" id="obNext" hidden></div>
+          <div id="planQuestions"></div>
+          <div id="planResult" aria-live="polite"></div>
 
           <div class="selector-actions">
-            <a class="btn btn-primary" id="profileCta" href="#contact" data-i18n="ob.continue">Continue</a>
+            <a class="btn btn-primary" id="profileCta" href="#build">Create my portfolio</a>
             <button class="btn btn-outline" id="resetProfile" type="button" data-i18n="ob.reset">Reset Choices</button>
           </div>
         </div>
       </div>
     </section>
 
+    <section id="build" data-view="plan">
+      <div class="container"><div class="stepper" data-stepper="2"></div>
+        <div class="section-head"><h2 data-i18n="pl.2.t">Step 2: your portfolio.</h2><p data-i18n="pl.2.d">Compare scenarios for your profile, choose one and adjust it. Real estate is one of the investment types.</p></div>
+        <div id="buildTool"></div></div>
+    </section>
+    <section id="projection" data-view="plan">
+      <div class="container"><div class="stepper" data-stepper="3"></div>
+        <div class="section-head"><h2 data-i18n="pl.3.t">Step 3: projected return at 1, 3, 5 and 10 years.</h2><p data-i18n="pl.3.d">See each investment type separately and the whole portfolio together.</p></div>
+        <div id="projectionTool"></div></div>
+    </section>
+    <section id="flow" data-view="home">
+      <div class="container"><div class="section-head"><h2 data-i18n="fl.t">From your profile to a projected portfolio.</h2><p data-i18n="fl.d">Three steps, in order. You can change any answer later.</p></div>
+        <div class="method-grid">
+          <a class="method-card" href="#onboarding"><div class="m-num">01</div><h3 data-i18n="fl.1.t">Investor profile</h3><p data-i18n="fl.1.d">Answer ten questions about goals, time, reserves and reaction to losses.</p></a>
+          <a class="method-card" href="#build"><div class="m-num">02</div><h3 data-i18n="fl.2.t">Portfolio</h3><p data-i18n="fl.2.d">Choose a scenario and decide how much goes to stocks, fixed income, real estate and other types.</p></a>
+          <a class="method-card" href="#projection"><div class="m-num">03</div><h3 data-i18n="fl.3.t">Projection</h3><p data-i18n="fl.3.d">Compare returns at 1, 3, 5 and 10 years, by type and in total.</p></a>
+        </div></div>
+    </section>
+    <section id="about" data-view="about">
+      <div class="container"><div class="section-head"><h2 data-i18n="ab.t">One framework for markets, portfolios and Florida real estate.</h2></div>
+        <p class="prose" data-i18n="ab.1">VCC50000 helps investors structure smarter decisions across portfolios, market intelligence, trading frameworks, and Florida real estate opportunities.</p>
+        <p class="prose" data-i18n="ab.2">We serve individual investors, active traders, real estate buyers, family offices and companies. The goal is to define the right strategy before deploying capital.</p></div>
+    </section>
+
     <!-- SERVICES -->
-    <section id="services">
+    <section id="services" data-view="services">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="sv.title">Integrated services for capital growth and protection.</h2>
@@ -217,7 +241,7 @@
     </section>
 
     <!-- METHOD -->
-    <section id="method">
+    <section id="method" data-view="about">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="me.title">Decisions are scored before capital moves.</h2>
@@ -267,7 +291,7 @@
     </section>
 
     <!-- FLORIDA REAL ESTATE -->
-    <section id="real-estate">
+    <section id="real-estate" data-view="services">
       <div class="container split">
         <div class="real-estate-panel reveal">
           <h2 data-i18n="re.title">Florida Real Estate Solutions</h2>
@@ -316,7 +340,7 @@
     </section>
 
     <!-- PROPERTY ANALYZER -->
-    <section id="analyzer">
+    <section id="analyzer" data-view="tools">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="an.title">Property Analyzer: grade, routes and decision in one screen.</h2>
@@ -327,7 +351,7 @@
     </section>
 
     <!-- PORTFOLIO CHECK -->
-    <section id="portfolio">
+    <section id="portfolio" data-view="tools">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="pf.title">Portfolio Check: is your allocation built for your profile?</h2>
@@ -338,7 +362,7 @@
     </section>
 
     <!-- SERVICE TOOLBOX -->
-    <section id="toolbox">
+    <section id="toolbox" data-view="tools">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="tb.title">Service tools: a working answer for every service.</h2>
@@ -349,7 +373,7 @@
     </section>
 
     <!-- ASSISTANT -->
-    <section id="assistant">
+    <section id="assistant" data-view="tools">
       <div class="container">
         <div class="assistant-section reveal">
           <div>
@@ -369,7 +393,7 @@
     </section>
 
     <!-- PROCESS -->
-    <section id="process">
+    <section id="process" data-view="about">
       <div class="container">
         <div class="section-head reveal">
           <h2 data-i18n="pr.title">A disciplined process for every investor profile.</h2>
@@ -405,8 +429,17 @@
       </div>
     </section>
 
+    <section id="faq" data-view="faq"><div class="container"><div class="section-head"><h2 data-i18n="fq.t">Frequently asked questions</h2></div><details class="faq card"><summary data-i18n="fq.1.q">Do I have to complete the profile first?</summary><p data-i18n="fq.1.a">Yes. The portfolio and the projection use your answers. You can open the property analyzer and the other tools without a profile.</p></details><details class="faq card"><summary data-i18n="fq.2.q">Is real estate part of the portfolio?</summary><p data-i18n="fq.2.a">Yes. It is one of seven investment types. You can use a general assumption or the property you analyzed.</p></details><details class="faq card"><summary data-i18n="fq.3.q">Are the projected returns guaranteed?</summary><p data-i18n="fq.3.a">No. They are estimates based on assumptions you can change. Actual results can be lower and you can lose money.</p></details><details class="faq card"><summary data-i18n="fq.4.q">Why can the projection at one year be negative for a property?</summary><p data-i18n="fq.4.a">Because it assumes a sale that year, and selling costs weigh more in short periods.</p></details><details class="faq card"><summary data-i18n="fq.5.q">Where is my information stored?</summary><p data-i18n="fq.5.a">Your answers and figures are stored in this browser. They leave it only if you send an email, choose to share them with the advisor, or use an external service.</p></details></div></section>
+    <section id="privacy" data-view="privacy"><div class="container"><div class="section-head"><h2 data-i18n="lg.p.t">Privacy</h2></div>
+      <p class="prose" data-i18n="lg.p.1">This site has no accounts. Your profile, portfolio and tool figures are stored in your browser; clear the site data to erase them, or use the button below.</p>
+      <p class="prose" data-i18n="lg.p.2">The contact form prepares an email in your own mail app. The advisor chat sends your message to its service only when it is connected, and your analysis only if you select that option. ChatGPT and WhatsApp links open external services with their own policies. The site is hosted on GitHub Pages, which may log technical visit data.</p>
+      <button class="btn btn-outline" type="button" id="clearData" data-i18n="lg.clear">Erase my data from this browser</button></div></section>
+    <section id="terms" data-view="terms"><div class="container"><div class="section-head"><h2 data-i18n="lg.t.t">Terms and disclaimer</h2></div>
+      <p class="prose" data-i18n="lg.t.1">The content and tools are informational and illustrative. They are not investment, tax or legal advice, nor an offer to buy or sell. Projections are not guarantees and investing can cause losses.</p>
+      <p class="prose" data-i18n="lg.t.2">Services may be subject to applicable licenses, registrations, and professional requirements. Consult licensed professionals before deciding.</p></div></section>
+
     <!-- CONTACT -->
-    <section id="contact">
+    <section id="contact" data-view="contact">
       <div class="container">
         <div class="contact reveal">
           <div>
@@ -511,24 +544,26 @@
   <div id="book" aria-hidden="true"></div>
 
   <footer>
-    <div class="container footer-grid">
-      <div>© <span id="year"></span> VCC50000. <span data-i18n="ft.rights">All rights reserved.</span></div>
-      <div>Asset Management · Trading Intelligence · Florida Real Estate</div>
-      <div data-i18n="ft.legal">
-        Informational content only. The analyzer and portfolio check are illustrative models, not investment, tax or legal advice. Services may be subject to applicable licenses, registrations, and professional requirements.
-      </div>
-    </div>
+    <div class="container"><div class="foot-nav">
+      <div><b>VCC50000</b><p data-i18n="ft.tag">Asset Management · Trading Intelligence · Florida Real Estate</p></div>
+      <div><b data-i18n="ft.company">Company</b><a href="#home" data-i18n="nav.home">Home</a><a href="#about" data-i18n="nav.about">About</a><a href="#services" data-i18n="nav.services">Services</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="#contact" data-i18n="nav.contact">Contact</a></div>
+      <div><b data-i18n="nav.plan">My plan</b><a href="#onboarding" data-i18n="nav.p1">1. Investor profile</a><a href="#build" data-i18n="nav.p2">2. Portfolio</a><a href="#projection" data-i18n="nav.p3">3. Projection</a></div>
+      <div><b data-i18n="nav.tools">Tools</b><a href="#analyzer" data-i18n="nav.analyzer">Property analyzer</a><a href="#portfolio" data-i18n="nav.portfolio">Portfolio check</a><a href="#toolbox" data-i18n="nav.svtools">Service tools</a></div>
+      <div><b>Legal</b><a href="#privacy" data-i18n="lg.p.t">Privacy</a><a href="#terms" data-i18n="lg.t.t">Terms and disclaimer</a></div></div>
+    <div class="footer-grid"><div>© <span id="year"></span> VCC50000. <span data-i18n="ft.rights">All rights reserved.</span></div><div class="ft-legal" data-i18n="ft.legal">Informational content only. The plan, analyzer and tools are illustrative models, not investment, tax or legal advice. Services may be subject to applicable licenses, registrations, and professional requirements.</div></div></div>
   </footer>
 
-  <script src="./config.js?v=20261128c"></script>
-  <script src="./js/i18n.js?v=20261128c"></script>
-  <script src="./js/committee.js?v=20261128c"></script>
-  <script src="./js/engine.js?v=20261128c"></script>
-  <script src="./js/grade.js?v=20261128c"></script>
-  <script src="./js/portfolio.js?v=20261128c"></script>
-  <script src="./js/book.js?v=20261128c"></script>
-  <script src="./js/tools.js?v=20261128c"></script>
-  <script src="./js/services.js?v=20261128c"></script>
-  <script src="./app.js?v=20261128c"></script>
+  <script src="./config.js?v=20261128f"></script>
+  <script src="./js/i18n.js?v=20261128f"></script>
+  <script src="./js/committee.js?v=20261128f"></script>
+  <script src="./js/engine.js?v=20261128f"></script>
+  <script src="./js/grade.js?v=20261128f"></script>
+  <script src="./js/portfolio.js?v=20261128f"></script>
+  <script src="./js/book.js?v=20261128f"></script>
+  <script src="./js/tools.js?v=20261128f"></script>
+  <script src="./js/services.js?v=20261128f"></script>
+  <script src="./js/planner.js?v=20261128f"></script>
+  <script src="./js/plan.js?v=20261128f"></script>
+  <script src="./app.js?v=20261128f"></script>
 </body>
 </html>

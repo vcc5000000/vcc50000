@@ -257,6 +257,7 @@
     if (ov) ov.addEventListener('change', () => { state.override = ov.value; persist(); renderAnalyzerOut(); });
     out.querySelector('#anBook').addEventListener('click', () => VCC.book.print(A, G, C, state));
 
+    if (VCC.plan) VCC.plan.refreshProperty();
     VCC.lastSummary = state.touched.size ? summaryText(A, G, C) : "";
   }
 
