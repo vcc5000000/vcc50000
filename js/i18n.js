@@ -6,7 +6,9 @@
 
   const ES = {
     'nav.services': 'Servicios', 'nav.method': 'Método', 'nav.analyzer': 'Analizador', 'nav.portfolio': 'Portafolio',
-    'nav.re': 'Florida', 'nav.contact': 'Contacto', 'cta.book': 'Agendar consulta',
+    'nav.re': 'Florida', 'nav.tools': 'Herramientas',
+    'go.pf': 'Revisar mi asignación', 'go.tr': 'Crear un plan de trading', 'go.se': 'Calificar acciones y ETFs', 'go.an': 'Analizar una propiedad', 'go.rk': 'Probar mi portafolio', 'go.by': 'Abrir la ruta del comprador', 'go.rn': 'Comparar tipos de renta', 'go.fi': 'Revisar mi financiación', 'go.mk': 'Comparar mercados',
+    'tb.title': 'Herramientas: una respuesta práctica para cada servicio.', 'tb.lead': 'Trading, acciones y ETFs, riesgo, financiación, rentas, mercados y la ruta del comprador. Tus cifras se quedan en este navegador.', 'ct.copy': 'Copiar mensaje', 'nav.contact': 'Contacto', 'cta.book': 'Agendar consulta',
 
     'hero.eyebrow': 'Estrategia multiactivo · Mercados · Bienes raíces en Florida',
     'hero.title': 'Visión de gestión de activos para inversionistas que construyen valor a largo plazo.',
@@ -42,11 +44,11 @@
     'sv.rm.x': 'tabla de choques: cuánto ingreso se lleva cada riesgo.',
 
     'me.title': 'Las decisiones se califican antes de mover el capital.',
-    'me.lead': 'El mismo método de los comités de inversión institucionales, adaptado a inversionistas, familias y empresas.',
+    'me.lead': 'Inspirado en cómo deciden los comités de inversión institucionales, adaptado a inversionistas, familias y empresas.',
     'me.1.t': 'Un solo juego de umbrales', 'me.1.d': 'Tú y tu asesor acuerdan los mínimos: cap rate, retorno en efectivo, cobertura de deuda, rentabilidad objetivo. Todas las herramientas leen las mismas cifras y cada resultado muestra con qué versión se calculó.',
     'me.2.t': 'Una nota A–E que se puede explicar', 'me.2.d': '10 indicadores en 5 dimensiones: rentabilidad, eficiencia, caja, resistencia y valor. Cada indicador se ancla en tu umbral, así la nota dice qué la baja.',
     'me.3.t': 'Cinco rutas comparadas', 'me.3.d': 'Mantener, mejorar, cambiar la estrategia, traer un socio o salir. Cada ruta se proyecta a 10 años y se valora a tu tasa mínima.',
-    'me.4.t': 'Un árbol de decisión con probabilidades', 'me.4.d': 'Cientos de futuros simulados (rentas, vacancia, seguro, valorización). Una ruta se acepta solo si cumple tu meta en suficientes de ellos.',
+    'me.4.t': 'Un árbol de decisión con probabilidades', 'me.4.d': '2.000 futuros simulados (rentas, vacancia, seguro, valorización). Una ruta se acepta solo si cumple tu meta en suficientes de ellos.',
     'me.5.t': 'Un Book de 2 páginas por activo', 'me.5.d': 'Página 1: dónde estamos. Página 2: qué decidimos, con hitos y el indicador a seguir. Imprimible, listo para tu familia o socios.',
     'me.6.t': 'Cada cifra tiene etiqueta', 'me.6.d': 'Cada número se marca como dato tuyo, estimación del modelo o ejemplo. Lo que no se puede saber se muestra como “—”, con la razón.',
     'prov.input': 'Tu dato', 'prov.est': 'Estimado', 'prov.example': 'Ejemplo', 'cm.open': 'Umbrales de inversión',
@@ -86,7 +88,7 @@
     'ct.r1': 'Menos de $100,000', 'ct.msg': 'Cuéntanos tu objetivo', 'ct.attach': 'Adjuntar mi perfil y el resumen del último análisis',
     'ct.submit': 'Preparar mensaje', 'ct.note': 'Este formulario abre un borrador en tu correo. No se envía nada hasta que presiones enviar.',
 
-    'adv.lead': 'Escribe el tema o pregunta que quieres consultar. El mensaje se envía de forma segura a tu backend, que invoca el prompt creado en OpenAI.',
+    'adv.lead': 'Escribe el tema o pregunta que quieres consultar.',
     'adv.hello': 'Hola, soy Asesor Principal.ai. Cuéntame el tema que quieres revisar.',
     'adv.ph': 'Ejemplo: necesito orientación para estructurar una estrategia de inversión...', 'adv.send': 'Enviar',
     'adv.ctx': 'Incluir mi perfil y el último análisis como contexto',
@@ -98,7 +100,7 @@
 
   // Overrides where the English text in the HTML is Spanish (advisor modal).
   const EN_OVERRIDE = {
-    'adv.lead': 'Write the topic or question you want to discuss. The message goes securely to the VCC50000 backend, which calls the advisor prompt.',
+    'adv.lead': 'Write the topic or question you want to discuss.',
     'adv.hello': 'Hi, I am Asesor Principal.ai. Tell me what you want to review.',
     'adv.ph': 'Example: I need guidance to structure an investment strategy...',
     'adv.send': 'Send',
@@ -128,7 +130,7 @@
     's.S0.d': ['Current rent and costs, no changes.', 'Renta y costos actuales, sin cambios.'],
     's.S1.d': ['Renovation capex, higher rent, lower maintenance, higher resale.', 'CAPEX de renovación, renta más alta, menos mantenimiento, mejor reventa.'],
     's.S2.d': ['Higher gross rent, higher vacancy and management, furnishing cost.', 'Renta bruta mayor, más vacancia y administración, costo de amoblar.'],
-    's.S3.d': ['Partner funds the renovation and takes half of equity and flows.', 'El socio financia la renovación y toma la mitad del capital y los flujos.'],
+    's.S3.d': ['Partner pays its share: funds the renovation, then pays down debt. Flows split by capital contributed.', 'El socio paga su parte: cubre la renovación y luego abona a la deuda. Los flujos se reparten según el capital aportado.'],
     's.S4.d': ['Capital stays invested at your hurdle rate (NPV = 0 by definition).', 'El capital queda invertido a tu tasa mínima (VPN = 0 por definición).'],
     's.S4own.d': ['Sell today: you avoid future risk but pay selling costs.', 'Vender hoy: evitas el riesgo futuro pero pagas costos de venta.'],
     's.na': ['Not eligible', 'No aplica'],
@@ -201,7 +203,7 @@
     'cm.irrMin': ['Target return / hurdle (IRR %)', 'Rentabilidad meta / tasa mínima (TIR %)'], 'cm.pMin': ['Minimum probability of meeting target (%)', 'Probabilidad mínima de cumplir (%)'],
     'cm.beMax': ['Maximum break-even occupancy (%)', 'Ocupación de equilibrio máxima (%)'], 'cm.years': ['Horizon (years)', 'Horizonte (años)'],
     'cm.save': ['Apply', 'Aplicar'], 'cm.reset': ['Restore defaults', 'Restablecer'],
-    'cm.local': ['Saved in this browser only. For a shared committee, VCC50000 keeps the approved version with date and approver.', 'Guardado solo en este navegador. Para un comité compartido, VCC50000 guarda la versión aprobada con fecha y aprobador.'],
+    'cm.local': ['Saved in this browser only.', 'Guardado solo en este navegador.'],
 
     'pf.inputs': ['What you hold (USD)', 'Lo que tienes (USD)'], 'pf.profile': ['Risk profile', 'Perfil de riesgo'],
     'pf.cons': ['Conservative', 'Conservador'], 'pf.bal': ['Balanced', 'Balanceado'], 'pf.grow': ['Growth', 'Crecimiento'],

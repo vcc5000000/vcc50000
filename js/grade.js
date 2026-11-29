@@ -12,7 +12,7 @@
     return Math.max(0, Math.min(100, s));
   }
 
-  function letter(s) { return s >= 80 ? 'A' : s >= 65 ? 'B' : s >= 50 ? 'C' : s >= 35 ? 'D' : 'E'; }
+  function letter(x) { const s = Math.round(x); return s >= 80 ? 'A' : s >= 65 ? 'B' : s >= 50 ? 'C' : s >= 35 ? 'D' : 'E'; }
 
   // dims: [{key, w, items:[{k, v, a:[bad,thr,good], fmt}]}]
   function score(dims) {

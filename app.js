@@ -1,6 +1,7 @@
 // Official VCC50000 AI Assistant link
 const GPT_ASSISTANT_URL = 'https://chatgpt.com/g/g-69d308e63dec8191a773b8cf9cf13ddd-vcc50000-ai';
-const CONTACT_EMAIL = 'contact@vcc50000.com';
+const CONTACT = Object.assign({ email: 'contact@vcc50000.com', whatsapp: '' }, window.VCC50000_CONTACT || {});
+const CONTACT_EMAIL = CONTACT.email;
 
 const VCC = window.VCC;
 const t = (k, v) => VCC.i18n.t(k, v);
@@ -17,7 +18,8 @@ const advisorForm = document.getElementById('advisorForm');
 const advisorInput = document.getElementById('advisorInput');
 const advisorMessages = document.getElementById('advisorMessages');
 const advisorSubmit = document.getElementById('advisorSubmit');
-const ASESOR_API_ENDPOINT = window.VCC50000_ASESOR_API_URL || '/api/asesor-principal';
+const isStaticHost = /(^|\.)github\.io$/.test(location.hostname);
+const ASESOR_API_ENDPOINT = window.VCC50000_ASESOR_API_URL || (isStaticHost ? '' : '/api/asesor-principal');
 let advisorPreviousResponseId = null;
 
 const profile = { client: '', interest: [], experience: '' };
@@ -33,6 +35,17 @@ const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
 document.querySelectorAll('[data-gpt-link]').forEach((link) => { link.href = GPT_ASSISTANT_URL; });
+
+document.querySelectorAll('[data-contact-email] a').forEach((a) => { a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
+const waDigits = String(CONTACT.whatsapp || '').replace(/\D/g, '');
+if (waDigits) {
+  document.querySelectorAll('[data-contact-wa], [data-wa-float]').forEach((el) => { el.hidden = false; });
+  document.querySelectorAll('[data-contact-wa] a, [data-wa-float]').forEach((a) => { a.href = 'https://wa.me/' + waDigits; });
+  document.querySelector('[data-contact-wa] a').textContent = '+' + waDigits;
+}
+
+// Service cards open the matching tool.
+document.querySelectorAll('[data-tool]').forEach((a) => a.addEventListener('click', () => VCC.services.open(a.dataset.tool)));
 
 // ---------- Mobile nav ----------
 if (mobileToggle && nav) {
@@ -102,33 +115,39 @@ function updateProfileSummary() {
     const tr = profile.client === 'Active Trader' || ['Trading Strategies', 'Market Research'].some((i) => profile.interest.includes(i));
     if (re) steps.push(`<a class="btn btn-dark btn-sm" href="#analyzer">${t('ob.next.re')}</a>`);
     if (pf) steps.push(`<a class="btn btn-dark btn-sm" href="#portfolio">${t('ob.next.pf')}</a>`);
-    if (tr) steps.push(`<button class="btn btn-red btn-sm" type="button" data-principal-advisor>${t('ob.next.tr')}</button>`);
+    if (tr) steps.push(`<a class="btn btn-dark btn-sm" href="#toolbox" data-tool="trading">${t('go.tr')}</a>`);
     obNext.hidden = !steps.length;
     obNext.innerHTML = steps.length ? `<b>${t('ob.next.t')}</b><div>${steps.join('')}</div>` : '';
   }
 }
 
-// ---------- Contact (mailto draft) ----------
+// ---------- Contact (mailto draft or copy) ----------
+function contactText() {
+  const data = new FormData(form), es = VCC.i18n.lang === 'es', L = (en, sp) => (es ? sp : en);
+  const attach = document.getElementById('attachAnalysis');
+  const extra = attach && attach.checked ? [VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n') : '';
+  return `${L('Name', 'Nombre')}: ${data.get('name')}\nEmail: ${data.get('email')}\n${L('Service', 'Servicio')}: ${data.get('service')}\n` +
+    `${L('Investment range', 'Rango de inversión')}: ${data.get('budget') || '—'}\n` +
+    (attach && attach.checked ? `${L('Investor profile', 'Perfil')}: ${(profileSummary && profileSummary.value) || '—'}\n` : '') +
+    `\n${data.get('message') || ''}` + (extra ? `\n\n---\n${extra}` : '');
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return Promise.reject(new Error('clipboard unavailable'));
+}
 if (form) {
+  const status = document.getElementById('formStatus');
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const attach = document.getElementById('attachAnalysis');
-    const extra = attach && attach.checked
-      ? [VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n')
-      : '';
     const subject = encodeURIComponent('VCC50000 Consultation Request');
-    const body = encodeURIComponent(
-      `Name: ${data.get('name')}\n` +
-      `Email: ${data.get('email')}\n` +
-      `Service: ${data.get('service')}\n` +
-      `Investment Range: ${data.get('budget') || 'Not specified'}\n` +
-      `Investor Profile: ${(profileSummary && profileSummary.value) || 'Not completed'}\n` +
-      `Language: ${VCC.i18n.lang.toUpperCase()}\n\n` +
-      `Message:\n${data.get('message') || 'No additional message.'}` +
-      (extra ? `\n\n---\n${extra}` : '')
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(contactText())}`;
+    status.textContent = VCC.i18n.lang === 'es' ? 'Si tu correo no se abrió, usa “Copiar mensaje”.' : 'If your mail app did not open, use “Copy message”.';
+  });
+  document.getElementById('copyMsg').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    copyText(contactText()).then(
+      () => { status.textContent = (VCC.i18n.lang === 'es' ? 'Mensaje copiado. Envíalo a ' : 'Message copied. Send it to ') + CONTACT_EMAIL; },
+      () => { status.textContent = VCC.i18n.lang === 'es' ? 'El navegador no permitió copiar.' : 'The browser did not allow copying.'; });
   });
 }
 
@@ -168,6 +187,7 @@ function setAdvisorLoading(isLoading) {
 // Delegated so buttons rendered later (onboarding next step) also work.
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-principal-advisor]')) openAdvisorModal();
+  const dyn = e.target.closest('#obNext [data-tool]'); if (dyn) VCC.services.open(dyn.dataset.tool);
   if (e.target.closest('[data-advisor-close]')) closeAdvisorModal();
   if (e.target.closest('[data-open-committee]')) VCC.committee.open();
   if (e.target.closest('[data-committee-close]')) VCC.committee.close();
@@ -189,6 +209,18 @@ if (advisorForm) {
     advisorForm.reset();
     setAdvisorLoading(true);
 
+    if (!ASESOR_API_ENDPOINT) {
+      addAdvisorMessage(VCC.i18n.lang === 'es'
+        ? 'Este chat todavía no está conectado y tu mensaje no se envió. Mientras tanto puedes usar VCC50000 AI o agendar una consulta.'
+        : 'This chat is not connected yet and your message was not sent. Meanwhile you can use VCC50000 AI or book a consultation.', 'assistant');
+      const go = document.createElement('a');
+      go.className = 'btn btn-dark btn-sm'; go.href = GPT_ASSISTANT_URL; go.target = '_blank'; go.rel = 'noopener'; go.textContent = 'VCC50000 AI';
+      advisorMessages.appendChild(go);
+      advisorMessages.scrollTop = advisorMessages.scrollHeight;
+      setAdvisorLoading(false);
+      return;
+    }
+
     const ctxBox = document.getElementById('advisorContext');
     const context = ctxBox && ctxBox.checked
       ? [profileSummary && profileSummary.value, VCC.lastSummary, VCC.lastPortfolio].filter(Boolean).join('\n')
@@ -209,12 +241,7 @@ if (advisorForm) {
 
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
-        const text = await response.text();
-        throw new Error(
-          text.trim().startsWith('<')
-            ? 'El frontend está recibiendo HTML en vez de JSON. En GitHub Pages esto pasa porque /api/asesor-principal no existe. Publica server.js en Render, Railway o Vercel y coloca esa URL en config.js.'
-            : 'El servidor no devolvió JSON. Revisa la URL del backend en config.js.'
-        );
+        throw new Error(VCC.i18n.lang === 'es' ? 'El asesor no está disponible en este momento.' : 'The advisor is not available right now.');
       }
 
       const data = await response.json();

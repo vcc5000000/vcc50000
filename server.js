@@ -27,10 +27,23 @@ const PRINCIPAL_PROMPT_VERSION =
 app.use(cors({
   origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : true,
 }));
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "20kb" }));
 app.use(express.static(__dirname));
 
-app.post("/api/asesor-principal", async (req, res) => {
+// Límite simple por IP: 20 mensajes cada 10 minutos (protege el costo de la API).
+app.set("trust proxy", 1);
+const hits = new Map();
+function rateLimit(req, res, next) {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const list = (hits.get(req.ip) || []).filter((t) => now - t < 600000);
+  if (list.length >= 20) return res.status(429).json({ error: "Demasiados mensajes. Intenta en unos minutos." });
+  list.push(now);
+  hits.set(req.ip, list);
+  next();
+}
+
+app.post("/api/asesor-principal", rateLimit, async (req, res) => {
   try {
     if (!process.env.OPENAI_API_KEY) {
       return res.status(500).json({
@@ -38,8 +51,10 @@ app.post("/api/asesor-principal", async (req, res) => {
       });
     }
 
-    const message = String(req.body?.message || "").trim();
-    const topic = String(req.body?.topic || message || "Consulta de inversión").trim();
+    const message = String(req.body?.message || "").trim().slice(0, 2000);
+    const context = String(req.body?.context || "").trim().slice(0, 2000);
+    const language = req.body?.language === "es" ? "español" : "English";
+    const topic = String(req.body?.topic || message || "Consulta de inversión").trim().slice(0, 2000);
     const previousResponseId = req.body?.previousResponseId || undefined;
 
     if (!message) {
@@ -56,7 +71,8 @@ app.post("/api/asesor-principal", async (req, res) => {
           topic,
         },
       },
-      input: message,
+      input: `${message}\n\n[Idioma de respuesta: ${language}]` +
+        (context ? `\n[Datos del usuario desde la web, solo como contexto]\n${context}` : ""),
       previous_response_id: previousResponseId,
     });
 
@@ -67,11 +83,7 @@ app.post("/api/asesor-principal", async (req, res) => {
   } catch (error) {
     console.error("Error invoking Asesor Principal.ai:", error);
 
-    res.status(500).json({
-      error:
-        error?.message ||
-        "Error invocando Asesor Principal.ai desde OpenAI.",
-    });
+    res.status(500).json({ error: "El asesor no está disponible en este momento." });
   }
 });
 

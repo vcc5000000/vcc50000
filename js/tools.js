@@ -257,7 +257,7 @@
     if (ov) ov.addEventListener('change', () => { state.override = ov.value; persist(); renderAnalyzerOut(); });
     out.querySelector('#anBook').addEventListener('click', () => VCC.book.print(A, G, C, state));
 
-    VCC.lastSummary = summaryText(A, G, C);
+    VCC.lastSummary = state.touched.size ? summaryText(A, G, C) : "";
   }
 
   function summaryText(A, G, C) {
@@ -353,10 +353,11 @@
           <a class="btn btn-primary btn-sm mt" href="#contact">${t('cta.book')}</a></div>
       </div>
       <p class="note">${tag('est')} ${t('pf.cma')}</p>`;
-    VCC.lastPortfolio = `Portfolio ${f.usdK(X.total)} (${t('pf.' + state.pf.profile)}) · Grade ${X.G.g} (${Math.round(X.G.total)}/100) · ${t('pf.vol')} ${f.pct(X.vol)} · ${t('pf.next')}: ${t(X.moves[0][0], X.moves[0][1])}`;
+    if (VCC.services) VCC.services.refresh();
+    VCC.lastPortfolio = !state.pfTouched.size ? "" : `Portfolio ${f.usdK(X.total)} (${t('pf.' + state.pf.profile)}) · Grade ${X.G.g} (${Math.round(X.G.total)}/100) · ${t('pf.vol')} ${f.pct(X.vol)} · ${t('pf.next')}: ${t(X.moves[0][0], X.moves[0][1])}`;
   }
 
-  function renderAll() { renderAnalyzer(); renderPortfolio(); renderDash(); }
+  function renderAll() { renderAnalyzer(); renderPortfolio(); renderDash(); if (VCC.services) VCC.services.render(); }
 
   VCC.tools = { renderAll, renderDash, get state() { return state; } };
 })();

@@ -13,10 +13,10 @@
 
   // Route levers (generic, editable in the UI).
   const LEVERS = {
-    S0: { rm: 1, vacD: 0, vacAbs: null, mgmt: null, capex: 0, maintM: 1, insM: 1, valUp: 0, share: 1, partnerCapex: false },
-    S1: { rm: 1.10, vacD: -0.01, vacAbs: null, mgmt: null, capex: 0.06, maintM: 0.85, insM: 1, valUp: 0.06, share: 1, partnerCapex: false },
-    S2: { rm: 1.55, vacD: 0, vacAbs: 0.32, mgmt: 0.20, capex: 0.035, maintM: 1.3, insM: 1.15, valUp: 0, share: 1, partnerCapex: false },
-    S3: { rm: 1.10, vacD: -0.01, vacAbs: null, mgmt: null, capex: 0.06, maintM: 0.85, insM: 1, valUp: 0.06, share: 0.5, partnerCapex: true }
+    S0: { rm: 1, vacD: 0, vacAbs: null, mgmt: null, capex: 0, maintM: 1, insM: 1, valUp: 0, share: 1 },
+    S1: { rm: 1.10, vacD: -0.01, vacAbs: null, mgmt: null, capex: 0.06, maintM: 0.85, insM: 1, valUp: 0.06, share: 1 },
+    S2: { rm: 1.55, vacD: 0, vacAbs: 0.32, mgmt: 0.20, capex: 0.035, maintM: 1.3, insM: 1.15, valUp: 0, share: 1 },
+    S3: { rm: 1.10, vacD: -0.01, vacAbs: null, mgmt: null, capex: 0.06, maintM: 0.85, insM: 1, valUp: 0.06, share: 0.5 }
   };
   const ROUTES = ['S0', 'S1', 'S2', 'S3', 'S4'];
 
@@ -85,8 +85,8 @@
     return (lo + hi) / 2;
   }
 
-  function project(q, route, P, r, levers) {
-    const f = financing(q);
+  function project(q, route, P, r, levers, fast) {
+    let f = financing(q);
     const N = P.years, rate = P.irrMin / 100;
     if (route === 'S4') {
       const npv = q.mode === 'own' ? -q.price * q.sell : 0;
@@ -94,8 +94,16 @@
     }
     const lev = (levers || LEVERS)[route];
     const capex = q.price * lev.capex;
-    const s = lev.share;
-    const c0 = -(s * f.equity + (lev.partnerCapex ? 0 : s * capex));
+    const s = Math.min(1, Math.max(0.05, lev.share));
+    let total = f.equity + capex;
+    if (route === 'S3') {
+      // Pro-rata JV: each side owns what it pays for. The partner's money funds the
+      // renovation first; the rest pays down the loan (re-amortized, same rate and term).
+      total = Math.min(f.equity + capex + f.loan, Math.max(total, f.equity / s));
+      const loan = f.loan - (total - f.equity - capex);
+      f = { ...f, loan, pmt: f.loan > 0 ? (f.pmt * loan) / f.loan : 0 };
+    }
+    const c0 = -s * total;
     const flows = [c0], rows = [];
     for (let t = 1; t <= N; t++) {
       const y = year(q, f, lev, t, r, route);
@@ -107,10 +115,11 @@
     const sale = V * (1 - q.sell) - balance(f, N * 12);
     flows[N] += s * sale;
     const npv = flows.reduce((acc, c, t) => acc + c / Math.pow(1 + rate, t), 0);
-    return { route, npv, irr: irr(flows), flows, rows, sale: s * sale, value: V, equity0: -c0, capex, f, lev };
+    return { route, npv, irr: fast ? null : irr(flows), flows, rows, sale: s * sale, value: V, equity0: -c0, capex, f, lev };
   }
 
-  // Seeded RNG so the same inputs always give the same probabilities.
+  // Same simulated futures for every property (common random numbers), so a probability
+  // only moves when an assumption moves, never because of the name or the seed.
   function rng(seed) {
     let a = seed >>> 0;
     return function () {
@@ -121,40 +130,33 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-
-  function monteCarlo(q, P, levers, runs) {
-    runs = runs || 400;
-    const R = rng(hash(JSON.stringify(q) + JSON.stringify(P) + JSON.stringify(levers || LEVERS)));
+  const RUNS = 2000;
+  const SHOCKS = (function () {
+    const R = rng(50000);
     const gauss = () => { const u = 1 - R(), v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-    const target = P.irrMin / 100;
-    const hits = { S0: 0, S1: 0, S2: 0, S3: 0 }, valid = { S0: 0, S1: 0, S2: 0, S3: 0 };
-    const irrs = { S0: [], S1: [], S2: [], S3: [] };
-    for (let k = 0; k < runs; k++) {
-      const r = {
-        rg: gauss() * 0.015,
-        ap: gauss() * 0.03,
-        vac: -0.02 + R() * 0.08,
-        ins: Math.max(-0.1, 0.1 + gauss() * 0.25),
-        rmI: 1 + gauss() * 0.04,
-        rmS: Math.max(0.5, 1 + gauss() * 0.15)
-      };
-      ['S0', 'S1', 'S2', 'S3'].forEach((s) => {
-        const p = project(q, s, P, r, levers);
-        valid[s]++;
-        if (p.irr != null) irrs[s].push(p.irr);
-        if (p.irr != null && p.irr >= target) hits[s]++;
+    return Array.from({ length: RUNS }, () => ({
+      rg: gauss() * 0.015,
+      ap: gauss() * 0.03,
+      vac: -0.02 + R() * 0.08,
+      ins: Math.max(-0.1, 0.1 + gauss() * 0.25),
+      rmI: 1 + gauss() * 0.04,
+      rmS: Math.max(0.5, 1 + gauss() * 0.15)
+    }));
+  })();
+
+  // IRR >= target is equivalent to NPV at the target rate >= 0, which is much faster to test.
+  function monteCarlo(q, P, levers) {
+    const out = { runs: RUNS };
+    ['S0', 'S1', 'S2', 'S3'].forEach((s) => {
+      let hits = 0;
+      SHOCKS.forEach((r) => {
+        const p = project(q, s, P, r, levers, true);
+        if (p.flows[0] < 0 && p.npv >= 0) hits++;
       });
-    }
-    const out = {};
-    Object.keys(hits).forEach((s) => {
-      const a = irrs[s].slice().sort((x, y) => x - y);
-      out[s] = { p: hits[s] / valid[s], p10: a.length ? a[Math.floor(a.length * 0.1)] : null, p90: a.length ? a[Math.floor(a.length * 0.9)] : null };
+      out[s] = { p: hits / RUNS };
     });
-    out.runs = runs;
     return out;
   }
-
   function ratios(q, P, base, mc) {
     const y = base.rows[0], f = base.f;
     const gpr = y.gpr;
@@ -210,7 +212,7 @@
     }
     if (add('t.q3', ok1('S1') && mc.S1.p >= pMin && sc.S1.npv > sc.S0.npv)) return { leaf: 'leaf.improve', route: 'S1', path };
     if (q.str && add('t.q4', ok1('S2') && mc.S2.p >= pMin && sc.S2.npv > sc.S0.npv)) return { leaf: 'leaf.str', route: 'S2', path };
-    if (add('t.q5', mc.S3.p >= pMin && sc.S3.npv > 0)) return { leaf: 'leaf.partner', route: 'S3', path };
+    if (add('t.q5', ok1('S3') && mc.S3.p >= pMin && sc.S3.npv > 0)) return { leaf: 'leaf.partner', route: 'S3', path };
     if (add('t.q6', !!q.keep)) {
       const opts = ['S0', 'S1', 'S3'].concat(q.str ? ['S2'] : []);
       const best = opts.reduce((a, b) => (sc[b].npv > sc[a].npv ? b : a));
